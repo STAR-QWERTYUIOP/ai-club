@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Learners Club</title>
+  <meta name="description" content="A student club for exploring artificial intelligence and learning how to use AI tools well, responsibly, and creatively.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #fbfaf7;
+  --bg-alt: #f2f0ea;
+  --surface: #ffffff;
+  --text: #1c1b22;
+  --muted: #5f5d6b;
+  --border: #e3e0d8;
+  --accent: #5b4cf0;
+  --accent-2: #e0587a;
+  --accent-soft: #ecebff;
+  --good: #1f9d6b;
+  --bad: #d4483b;
+  --radius: 16px;
+  --shadow: 0 10px 30px -12px rgba(30, 20, 80, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111017;
+    --bg-alt: #17161f;
+    --surface: #1e1d28;
+    --text: #efedf7;
+    --muted: #a6a3b6;
+    --border: #2e2c3b;
+    --accent: #8d82ff;
+    --accent-2: #ff7c9c;
+    --accent-soft: #26234a;
+    --good: #3ccf92;
+    --bad: #ff7a6b;
+    --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+img { max-width: 100%; }
+code { font-family: "JetBrains Mono", monospace; font-size: .9em; }
+.container { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.narrow { width: min(760px, 100% - 32px); }
+.muted { color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -8px var(--accent); }
+.btn-small { padding: 8px 16px; font-size: .9rem; }
+.btn-ghost { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+.btn-ghost:hover { box-shadow: none; border-color: var(--accent); }
+
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; gap: 10px; align-items: center; font-weight: 800; color: var(--text); text-decoration: none; }
+.brand-mark { color: var(--accent); font-size: 1.3rem; }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a:not(.btn) { color: var(--muted); text-decoration: none; font-weight: 500; }
+.nav-links a:not(.btn):hover { color: var(--text); }
+.nav-toggle { display: none; background: none; border: 0; font-size: 1.5rem; color: var(--text); cursor: pointer; }
+
+/* Hero */
+.hero { padding: 72px 0 80px; background: radial-gradient(800px 400px at 85% 10%, var(--accent-soft), transparent 70%); }
+.hero-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.eyebrow { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; font-weight: 700; color: var(--accent); margin: 0 0 12px; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; margin: 0 0 20px; letter-spacing: -0.02em; }
+.grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 52ch; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 36px; }
+.hero-stats { display: flex; gap: 32px; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; }
+.hero-stats strong { display: block; font-size: 1.4rem; }
+.hero-stats span { color: var(--muted); font-size: .9rem; }
+
+.hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.chat-head { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.chat-head span { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+.chat { padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: .92rem; }
+.msg { padding: 10px 14px; border-radius: 14px; max-width: 88%; }
+.msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+.msg.ai { align-self: flex-start; background: var(--bg-alt); border-bottom-left-radius: 4px; }
+.msg.ai.muted { opacity: .65; }
+.divider { text-align: center; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-2); margin: 6px 0; }
+.cursor { display: inline-block; width: 7px; height: 1em; background: currentColor; margin-left: 3px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Sections */
+.section { padding: 88px 0; }
+.section.alt { background: var(--bg-alt); }
+.section-title { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin: 0 0 8px; letter-spacing: -0.02em; }
+.section-sub { color: var(--muted); margin: 0 0 40px; font-size: 1.05rem; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
+.card h3 { margin: 8px 0 8px; font-size: 1.15rem; }
+.card p { margin: 0; color: var(--muted); }
+.icon { font-size: 1.8rem; }
+.link-card { text-decoration: none; color: inherit; transition: transform .15s, border-color .15s; }
+.link-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.link-card h3 { color: var(--accent); }
+
+/* Tabs */
+.tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.tab { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 22px 70px; position: relative; }
+.steps li::before { content: counter(s); position: absolute; left: 22px; top: 22px; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; display: grid; place-items: center; }
+.steps h4 { margin: 0 0 4px; font-size: 1.05rem; }
+.steps p { margin: 0; color: var(--muted); }
+
+/* Builder */
+.builder { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+.builder h3, .quiz h3 { margin: 0 0 4px; }
+.builder-form p { margin: 0 0 16px; }
+label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 14px; }
+input[type=text], input[type=email], select, textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 11px 13px;
+  font: inherit; font-weight: 400; color: var(--text);
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+.builder-output { display: flex; flex-direction: column; background: var(--bg-alt); border-radius: 12px; padding: 18px; }
+.output-head { display: flex; justify-content: space-between; font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.score { color: var(--accent); }
+#pb-output { flex: 1; white-space: pre-wrap; font-family: "JetBrains Mono", monospace; font-size: .88rem; margin: 14px 0; min-height: 160px; }
+.builder-output .btn { align-self: flex-start; }
+
+/* Quiz */
+.quiz { margin-top: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+.quiz-q { font-size: 1.1rem; font-weight: 600; margin: 14px 0; }
+.quiz-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.quiz-opts .btn-ghost.right { border-color: var(--good); color: var(--good); }
+.quiz-opts .btn-ghost.wrong { border-color: var(--bad); color: var(--bad); }
+.quiz-explain { margin: 14px 0 0; color: var(--muted); }
+.quiz-progress { font-size: .85rem; color: var(--muted); }
+
+/* Events */
+.events { display: grid; gap: 14px; }
+.event { display: flex; gap: 22px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; }
+.event .date { flex: none; width: 64px; text-align: center; background: var(--accent-soft); color: var(--accent); border-radius: 12px; padding: 8px 0; }
+.event .date span { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .1em; }
+.event .date strong { font-size: 1.6rem; line-height: 1; }
+.event h4 { margin: 0 0 2px; font-size: 1.08rem; }
+.event p { margin: 0 0 8px; color: var(--muted); }
+.tag { font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--bg-alt); color: var(--muted); }
+
+/* Rules */
+.rules { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.rule { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.rule span { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 800; }
+.rule p { margin: 12px 0 0; color: var(--muted); font-size: .94rem; }
+.rule strong { color: var(--text); }
+
+/* FAQ */
+details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 10px 0 0; color: var(--muted); }
+
+/* Join */
+.join { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.checks { list-style: none; padding: 0; }
+.checks li { padding-left: 30px; position: relative; margin-bottom: 10px; }
+.checks li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 800; }
+.join-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+label.inline { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+.form-msg { margin: 12px 0 0; font-weight: 600; min-height: 1.5em; }
+.form-msg.ok { color: var(--good); }
+.form-msg.err { color: var(--bad); }
+
+/* Footer */
+.footer { border-top: 1px solid var(--border); padding: 32px 0; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer p { margin: 0; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-inner, .builder, .join { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .rules { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 680px) {
+  .nav-toggle { display: block; }
+  .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; padding: 16px; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .nav-links.open { display: flex; }
+  .grid-3, .steps, .rules { grid-template-columns: 1fr; }
+  .section { padding: 64px 0; }
+  .hero { padding: 48px 0 56px; }
+  .event { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span>AI Learners Club</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#learn">Learn</a>
+        <a href="#events">Events</a>
+        <a href="#resources">Resources</a>
+        <a href="#faq">FAQ</a>
+        <a href="#join" class="btn btn-small">Join us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Student club · open to every major</p>
+          <h1>Learn to use AI <span class="grad">well</span>, not just often.</h1>
+          <p class="lead">We're a group of students figuring out artificial intelligence together, from writing better prompts to building small projects to talking about what AI should and shouldn't do. No coding experience needed.</p>
+          <div class="hero-cta">
+            <a href="#join" class="btn">Join the club</a>
+            <a href="#learn" class="btn btn-ghost">Start learning →</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>Weekly</strong><span>hands-on meetings</span></li>
+            <li><strong>0</strong><span>experience required</span></li>
+            <li><strong>Free</strong><span>always</span></li>
+          </ul>
+        </div>
+        <div class="hero-card" aria-label="Example chat with an AI assistant">
+          <div class="chat-head"><span></span><span></span><span></span></div>
+          <div class="chat">
+            <div class="msg user">Explain photosynthesis.</div>
+            <div class="msg ai muted">Photosynthesis is the process by which plants…</div>
+            <div class="divider">a better prompt ↓</div>
+            <div class="msg user">I'm a 10th grader with a bio quiz tomorrow. Explain photosynthesis in 5 bullet points, then give me 3 practice questions. Don't show the answers until I ask.</div>
+            <div class="msg ai">Great, here's a quick study guide built for you…<span class="cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">What we do</h2>
+        <p class="section-sub">Every meeting is hands-on. Bring a laptop or phone, or just bring curiosity.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">💬</div>
+            <h3>Workshops</h3>
+            <p>Practical sessions on prompting, studying with AI, research, writing feedback, and creative tools for images, music, and video.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🛠️</div>
+            <h3>Build nights</h3>
+            <p>Team up to make something real: a study bot, a club tool, a small game, or a no-code automation. Beginners get paired with mentors.</p>
+          </article>
+          <article class="card">
+            <div class="icon">⚖️</div>
+            <h3>Big-question talks</h3>
+            <p>Discussions on bias, privacy, jobs, art, and academic honesty. We look at what AI gets wrong as closely as what it gets right.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARN -->
+    <section id="learn" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Learn how to use AI</h2>
+        <p class="section-sub">Our learning path. Pick your level and work through it at your own pace, or with us at meetings.</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="beginner">🌱 Beginner</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="intermediate">🌿 Intermediate</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="advanced">🌳 Advanced</button>
+        </div>
+
+        <div class="tab-panel active" id="beginner" role="tabpanel">
+          <ol class="steps">
+            <li><h4>What AI actually is</h4><p>How chatbots predict text, why they sound confident, and why that doesn't make them always right.</p></li>
+            <li><h4>Your first good prompt</h4><p>Give context, say what you want, and describe the format. Try the prompt builder below.</p></li>
+            <li><h4>Check everything</h4><p>AI can make up facts and sources. Learn quick ways to verify answers.</p></li>
+            <li><h4>Use it to learn, not to skip learning</h4><p>Ask for quizzes, explanations, and feedback instead of finished homework. Follow your school's rules.</p></li>
+          </ol>
+        </div>
+        <div class="tab-panel" id="intermediate" role="tabpanel" hidden>
+          <ol class="steps">
+            <li><h4>Prompt patterns</h4><p>Role prompts, examples ("few-shot"), step-by-step reasoning, and asking the AI to critique its own answer.</p></li>
+            <li><h4>AI for research</h4><p>Summarizing long readings, comparing sources, and keeping track of where every claim came from.</p></li>
+            <li><h4>Creative tools</h4><p>Image, audio, and video generators: what they're good at, and the questions about credit and copyright.</p></li>
+            <li><h4>Privacy basics</h4><p>What not to paste into a chatbot, and how to read a tool's data settings.</p></li>
+          </ol>
+        </div>
+        <div class="tab-panel" id="advanced" role="tabpanel" hidden>
+          <ol class="steps">
+            <li><h4>Build with an API</h4><p>Write a small program that talks to an AI model. We provide starter code in Python and JavaScript.</p></li>
+            <li><h4>Agents and tools</h4><p>How AI can search, run code, and take multi-step actions, and how to keep it safe.</p></li>
+            <li><h4>How models learn</h4><p>Training data, neural networks, and evaluation, explained without heavy math.</p></li>
+            <li><h4>Ship a project</h4><p>Present something you built at our end-of-semester demo day.</p></li>
+          </ol>
+        </div>
+
+        <!-- Prompt builder -->
+        <div class="builder">
+          <div class="builder-form">
+            <h3>🧪 Prompt builder</h3>
+            <p class="muted">Fill in the pieces of a strong prompt and watch it come together.</p>
+            <label>Who are you / what's the situation?
+              <input id="pb-context" type="text" placeholder="e.g. I'm a high school junior studying for a chemistry test">
+            </label>
+            <label>What do you want?
+              <input id="pb-task" type="text" placeholder="e.g. explain balancing chemical equations">
+            </label>
+            <label>What format?
+              <select id="pb-format">
+                <option value="">Choose a format…</option>
+                <option>in 5 short bullet points</option>
+                <option>as a step-by-step walkthrough with one worked example</option>
+                <option>as a table comparing the key ideas</option>
+                <option>in simple language a 12-year-old would understand</option>
+                <option>as 5 practice questions, with answers hidden until I ask</option>
+              </select>
+            </label>
+            <label>Anything to avoid or include?
+              <input id="pb-extra" type="text" placeholder="e.g. don't just give me answers, ask me questions back">
+            </label>
+          </div>
+          <div class="builder-output">
+            <div class="output-head">
+              <span>Your prompt</span>
+              <span class="score" id="pb-score">Strength: 0/4</span>
+            </div>
+            <pre id="pb-output">Start filling in the boxes…</pre>
+            <button class="btn btn-small" id="pb-copy">Copy prompt</button>
+          </div>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz" id="quiz">
+          <h3>🧠 Quick check: AI or myth?</h3>
+          <div class="quiz-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="section">
+      <div class="container">
+        <h2 class="section-title">Upcoming meetings</h2>
+        <p class="section-sub">We meet every Thursday after school in Room 214. <em>(Club officers: edit these in <code>index.html</code>.)</em></p>
+        <div class="events">
+          <article class="event">
+            <div class="date"><span>JAN</span><strong>8</strong></div>
+            <div><h4>Kickoff: What can AI do?</h4><p>Live demos, snacks, and setting up free accounts. Perfect first meeting.</p><span class="tag">Beginner</span></div>
+          </article>
+          <article class="event">
+            <div class="date"><span>JAN</span><strong>15</strong></div>
+            <div><h4>Prompting 101 challenge</h4><p>Teams compete to get the best answer out of the same AI with the fewest tries.</p><span class="tag">Beginner</span></div>
+          </article>
+          <article class="event">
+            <div class="date"><span>JAN</span><strong>22</strong></div>
+            <div><h4>Study smarter with AI</h4><p>Flashcards, practice tests, and feedback on essays, without crossing academic honesty lines.</p><span class="tag">All levels</span></div>
+          </article>
+          <article class="event">
+            <div class="date"><span>JAN</span><strong>29</strong></div>
+            <div><h4>Debate: Should AI make art?</h4><p>Pick a side, bring evidence, and change someone's mind.</p><span class="tag">Discussion</span></div>
+          </article>
+          <article class="event">
+            <div class="date"><span>FEB</span><strong>5</strong></div>
+            <div><h4>Build night: your first AI app</h4><p>Code a simple chatbot with starter templates. Mentors on hand.</p><span class="tag">Intermediate</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDELINES -->
+    <section class="section alt">
+      <div class="container">
+        <h2 class="section-title">Our AI code of conduct</h2>
+        <p class="section-sub">Five rules we follow, and teach.</p>
+        <div class="rules">
+          <div class="rule"><span>1</span><p><strong>Be honest.</strong> Say when you used AI, and follow your teachers' rules for each class.</p></div>
+          <div class="rule"><span>2</span><p><strong>Verify.</strong> Treat AI answers like a classmate's notes: useful, but double-check.</p></div>
+          <div class="rule"><span>3</span><p><strong>Protect privacy.</strong> Never paste passwords, personal info, or other people's private data.</p></div>
+          <div class="rule"><span>4</span><p><strong>Keep thinking.</strong> Use AI to sharpen your ideas, not replace them.</p></div>
+          <div class="rule"><span>5</span><p><strong>Be kind.</strong> No deepfakes, impersonation, or content that targets real people.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="section">
+      <div class="container">
+        <h2 class="section-title">Resources</h2>
+        <p class="section-sub">Free, beginner-friendly places to keep learning.</p>
+        <div class="grid-3">
+          <a class="card link-card" href="https://www.elementsofai.com/" target="_blank" rel="noopener">
+            <h3>Elements of AI ↗</h3><p>A free online course on what AI is and how it works. No math or coding needed.</p>
+          </a>
+          <a class="card link-card" href="https://www.khanacademy.org/college-careers-more/ai-for-education" target="_blank" rel="noopener">
+            <h3>Khan Academy: AI ↗</h3><p>Short lessons on using AI tools responsibly as a student.</p>
+          </a>
+          <a class="card link-card" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">
+            <h3>Teachable Machine ↗</h3><p>Train your own image or sound model in the browser in about five minutes.</p>
+          </a>
+          <a class="card link-card" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">
+            <h3>Prompt engineering guide ↗</h3><p>Anthropic's official tips for writing clear, effective prompts.</p>
+          </a>
+          <a class="card link-card" href="https://www.kaggle.com/learn" target="_blank" rel="noopener">
+            <h3>Kaggle Learn ↗</h3><p>Hands-on micro-courses in Python and machine learning for when you're ready to code.</p>
+          </a>
+          <a class="card link-card" href="https://www.youtube.com/@3blue1brown" target="_blank" rel="noopener">
+            <h3>3Blue1Brown ↗</h3><p>Beautiful visual explanations of how neural networks actually work.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section alt">
+      <div class="container narrow">
+        <h2 class="section-title">FAQ</h2>
+        <details><summary>Do I need to know how to code?</summary><p>Nope. Most of our meetings use regular chat tools. If you want to learn coding, we'll help you start.</p></details>
+        <details><summary>Do I need to pay for AI tools?</summary><p>No. We only use free tools and free tiers, and we'll show you how to sign up safely.</p></details>
+        <details><summary>Isn't using AI cheating?</summary><p>It depends on how you use it and on your teacher's rules. We teach ways to use AI that help you learn, and we always encourage being open about when you used it.</p></details>
+        <details><summary>Can I come to just one meeting?</summary><p>Absolutely. Drop in anytime. No commitment needed.</p></details>
+        <details><summary>How can I help lead?</summary><p>Run a workshop on something you're into, mentor beginners, or join the officer team. Tell us on the join form.</p></details>
+      </div>
+    </section>
+
+    <!-- JOIN -->
+    <section id="join" class="section">
+      <div class="container join">
+        <div>
+          <h2 class="section-title">Join the club</h2>
+          <p class="section-sub">Sign up to get meeting reminders and the weekly "AI tip of the week."</p>
+          <ul class="checks">
+            <li>Weekly hands-on meetings</li>
+            <li>Mentors for beginners</li>
+            <li>Demo day at the end of each semester</li>
+          </ul>
+        </div>
+        <form class="join-form" id="join-form" novalidate>
+          <label>Name<input name="name" type="text" required autocomplete="name"></label>
+          <label>School email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Grade / Year
+            <select name="grade" required>
+              <option value="">Select…</option>
+              <option>9th / Freshman</option><option>10th / Sophomore</option>
+              <option>11th / Junior</option><option>12th / Senior</option><option>Other</option>
+            </select>
+          </label>
+          <label>What do you want to learn?<textarea name="interest" rows="3" placeholder="e.g. using AI to study, making art, coding a chatbot…"></textarea></label>
+          <label class="inline"><input type="checkbox" name="lead"> I'd like to help lead a workshop</label>
+          <button class="btn" type="submit">Sign me up</button>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>AI Learners Club</strong> · Thursdays after school · Room 214</p>
+      <p class="muted">Made by students, for students. <a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script>
+// Mobile nav
+const toggle = document.querySelector('.nav-toggle');
+const links = document.querySelector('.nav-links');
+toggle.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+// Learning path tabs
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => {
+      t.classList.toggle('active', t === tab);
+      t.setAttribute('aria-selected', t === tab);
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => {
+      p.hidden = p.id !== tab.dataset.tab;
+    });
+  });
+});
+
+// Prompt builder
+const pb = {
+  context: document.getElementById('pb-context'),
+  task: document.getElementById('pb-task'),
+  format: document.getElementById('pb-format'),
+  extra: document.getElementById('pb-extra'),
+};
+const out = document.getElementById('pb-output');
+const score = document.getElementById('pb-score');
+
+function buildPrompt() {
+  const c = pb.context.value.trim();
+  const t = pb.task.value.trim();
+  const f = pb.format.value;
+  const e = pb.extra.value.trim();
+  const parts = [];
+  if (c) parts.push(c.replace(/[.]$/, '') + '.');
+  if (t) parts.push('Please ' + t.replace(/^please\s+/i, '').replace(/[.]$/, '') + (f ? ' ' + f : '') + '.');
+  else if (f) parts.push('Respond ' + f + '.');
+  if (e) parts.push(e.charAt(0).toUpperCase() + e.slice(1).replace(/[.]$/, '') + '.');
+  const filled = [c, t, f, e].filter(Boolean).length;
+  out.textContent = parts.length ? parts.join(' ') : 'Start filling in the boxes…';
+  const labels = ['Strength: 0/4', 'Strength: 1/4 · keep going', 'Strength: 2/4 · getting there', 'Strength: 3/4 · solid', 'Strength: 4/4 · excellent!'];
+  score.textContent = labels[filled];
+}
+Object.values(pb).forEach(el => el.addEventListener('input', buildPrompt));
+
+document.getElementById('pb-copy').addEventListener('click', async (ev) => {
+  try {
+    await navigator.clipboard.writeText(out.textContent);
+    ev.target.textContent = 'Copied!';
+  } catch {
+    ev.target.textContent = 'Select & copy manually';
+  }
+  setTimeout(() => (ev.target.textContent = 'Copy prompt'), 1500);
+});
+
+// Quiz
+const questions = [
+  { q: 'AI chatbots always tell the truth if they sound confident.', a: false,
+    why: 'Myth. Chatbots can "hallucinate," confidently inventing facts, quotes, or sources. Always verify important claims.' },
+  { q: 'Giving the AI more context about who you are and what you need usually gets a better answer.', a: true,
+    why: 'True! Context, a clear task, and a desired format are the three biggest upgrades to any prompt.' },
+  { q: "It's fine to paste a friend's private messages into a chatbot.", a: false,
+    why: "Myth. Many tools may store or review what you type. Don't share other people's private info without permission." },
+  { q: 'You can ask an AI to quiz you instead of just giving you the answers.', a: true,
+    why: 'True. Asking for practice questions, hints, or feedback is one of the best ways to actually learn with AI.' },
+  { q: 'AI models learn by reading patterns in huge amounts of data.', a: true,
+    why: 'True. Models are trained on large datasets, which is also why they can pick up biases found in that data.' },
+];
+let qi = 0, correct = 0;
+const quizBody = document.querySelector('#quiz .quiz-body');
+
+function renderQuestion() {
+  if (qi >= questions.length) {
+    quizBody.innerHTML = `
+      <p class="quiz-q">You got ${correct} / ${questions.length} 🎉</p>
+      <p class="quiz-explain">${correct === questions.length ? "Perfect score. You'd make a great workshop leader!" : 'Nice work. Come to a meeting and we will dig into the rest.'}</p>
+      <button class="btn btn-small" id="quiz-restart" style="margin-top:14px">Try again</button>`;
+    document.getElementById('quiz-restart').onclick = () => { qi = 0; correct = 0; renderQuestion(); };
+    return;
+  }
+  const item = questions[qi];
+  quizBody.innerHTML = `
+    <p class="quiz-progress">Question ${qi + 1} of ${questions.length}</p>
+    <p class="quiz-q">${item.q}</p>
+    <div class="quiz-opts">
+      <button class="btn btn-ghost btn-small" data-v="true">✅ True</button>
+      <button class="btn btn-ghost btn-small" data-v="false">❌ Myth</button>
+    </div>
+    <p class="quiz-explain" hidden></p>`;
+  const btns = quizBody.querySelectorAll('.quiz-opts button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    const pick = b.dataset.v === 'true';
+    const right = pick === item.a;
+    if (right) correct++;
+    btns.forEach(x => {
+      x.disabled = true;
+      if ((x.dataset.v === 'true') === item.a) x.classList.add('right');
+      else if (x === b) x.classList.add('wrong');
+    });
+    const ex = quizBody.querySelector('.quiz-explain');
+    ex.textContent = (right ? 'Correct! ' : 'Not quite. ') + item.why;
+    ex.hidden = false;
+    const next = document.createElement('button');
+    next.className = 'btn btn-small';
+    next.style.marginTop = '14px';
+    next.textContent = qi === questions.length - 1 ? 'See score' : 'Next →';
+    next.onclick = () => { qi++; renderQuestion(); };
+    quizBody.appendChild(next);
+  }));
+}
+renderQuestion();
+
+// Join form (front-end only: connect to Google Forms, Formspree, etc. to actually collect sign-ups)
+const form = document.getElementById('join-form');
+const msg = document.getElementById('form-msg');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = new FormData(form);
+  const email = String(data.get('email') || '');
+  if (!data.get('name') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !data.get('grade')) {
+    msg.textContent = 'Please fill in your name, a valid email, and your grade.';
+    msg.className = 'form-msg err';
+    return;
+  }
+  msg.textContent = `Thanks, ${data.get('name')}! See you Thursday. 🚀`;
+  msg.className = 'form-msg ok';
+  form.reset();
+});
+</script>
+</body>
+</html>

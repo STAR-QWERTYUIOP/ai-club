@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Learners Club</title>
+  <meta name="description" content="A student club for exploring artificial intelligence and learning how to use AI tools well, responsibly, and creatively.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span>AI Learners Club</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#learn">Learn</a>
+        <a href="#events">Events</a>
+        <a href="#resources">Resources</a>
+        <a href="#faq">FAQ</a>
+        <a href="#join" class="btn btn-small">Join us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Student club · open to every major</p>
+          <h1>Learn to use AI <span class="grad">well</span>, not just often.</h1>
+          <p class="lead">We're a group of students figuring out artificial intelligence together, from writing better prompts to building small projects to talking about what AI should and shouldn't do. No coding experience needed.</p>
+          <div class="hero-cta">
+            <a href="#join" class="btn">Join the club</a>
+            <a href="#learn" class="btn btn-ghost">Start learning →</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>Weekly</strong><span>hands-on meetings</span></li>
+            <li><strong>0</strong><span>experience required</span></li>
+            <li><strong>Free</strong><span>always</span></li>
+          </ul>
+        </div>
+        <div class="hero-card" aria-label="Example chat with an AI assistant">
+          <div class="chat-head"><span></span><span></span><span></span></div>
+          <div class="chat">
+            <div class="msg user">Explain photosynthesis.</div>
+            <div class="msg ai muted">Photosynthesis is the process by which plants…</div>
+            <div class="divider">a better prompt ↓</div>
+            <div class="msg user">I'm a 10th grader with a bio quiz tomorrow. Explain photosynthesis in 5 bullet points, then give me 3 practice questions. Don't show the answers until I ask.</div>
+            <div class="msg ai">Great, here's a quick study guide built for you…<span class="cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">What we do</h2>
+        <p class="section-sub">Every meeting is hands-on. Bring a laptop or phone, or just bring curiosity.</p>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">💬</div>
+            <h3>Workshops</h3>
+            <p>Practical sessions on prompting, studying with AI, research, writing feedback, and creative tools for images, music, and video.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🛠️</div>
+            <h3>Build nights</h3>
+            <p>Team up to make something real: a study bot, a club tool, a small game, or a no-code automation. Beginners get paired with mentors.</p>
+          </article>
+          <article class="card">
+            <div class="icon">⚖️</div>
+            <h3>Big-question talks</h3>
+            <p>Discussions on bias, privacy, jobs, art, and academic honesty. We look at what AI gets wrong as closely as what it gets right.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARN -->
+    <section id="learn" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Learn how to use AI</h2>
+        <p class="section-sub">Our learning path. Pick your level and work through it at your own pace, or with us at meetings.</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="beginner">🌱 Beginner</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="intermediate">🌿 Intermediate</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="advanced">🌳 Advanced</button>
+        </div>
+
+        <div class="tab-panel active" id="beginner" role="tabpanel">
+          <ol class="steps">
+            <li><h4>What AI actually is</h4><p>How chatbots predict text, why they sound confident, and why that doesn't make them always right.</p></li>
+            <li><h4>Your first good prompt</h4><p>Give context, say what you want, and describe the format. Try the prompt builder below.</p></li>
+            <li><h4>Check everything</h4><p>AI can make up facts and sources. Learn quick ways to verify answers.</p></li>
+            <li><h4>Use it to learn, not to skip learning</h4><p>Ask for quizzes, explanations, and feedback instead of finished homework. Follow your school's rules.</p></li>
+          </ol>
+        </div>
+        <div class="tab-panel" id="intermediate" role="tabpanel" hidden>
+          <ol class="steps">
+            <li><h4>Prompt patterns</h4><p>Role prompts, examples ("few-shot"), step-by-step reasoning, and asking the AI to critique its own answer.</p></li>
+            <li><h4>AI for research</h4><p>Summarizing long readings, comparing sources, and keeping track of where every claim came from.</p></li>
+            <li><h4>Creative tools</h4><p>Image, audio, and video generators: what they're good at, and the questions about credit and copyright.</p></li>
+            <li><h4>Privacy basics</h4><p>What not to paste into a chatbot, and how to read a tool's data settings.</p></li>
+          </ol>
+        </div>
+        <div class="tab-panel" id="advanced" role="tabpanel" hidden>
+          <ol class="steps">
+            <li><h4>Build with an API</h4><p>Write a small program that talks to an AI model. We provide starter code in Python and JavaScript.</p></li>
+            <li><h4>Agents and tools</h4><p>How AI can search, run code, and take multi-step actions, and how to keep it safe.</p></li>
+            <li><h4>How models learn</h4><p>Training data, neural networks, and evaluation, explained without heavy math.</p></li>
+            <li><h4>Ship a project</h4><p>Present something you built at our end-of-semester demo day.</p></li>
+          </ol>
+        </div>
+
+        <!-- Prompt builder -->
+        <div class="builder">
+          <div class="builder-form">
+            <h3>🧪 Prompt builder</h3>
+            <p class="muted">Fill in the pieces of a strong prompt and watch it come together.</p>
+            <label>Who are you / what's the situation?
+              <input id="pb-context" type="text" placeholder="e.g. I'm a high school junior studying for a chemistry test">
+            </label>
+            <label>What do you want?
+              <input id="pb-task" type="text" placeholder="e.g. explain balancing chemical equations">
+            </label>
+            <label>What format?
+              <select id="pb-format">
+                <option value="">Choose a format…</option>
+                <option>in 5 short bullet points</option>
+                <option>as a step-by-step walkthrough with one worked example</option>
+                <option>as a table comparing the key ideas</option>
+                <option>in simple language a 12-year-old would understand</option>
+                <option>as 5 practice questions, with answers hidden until I ask</option>
+              </select>
+            </label>
+            <label>Anything to avoid or include?
+              <input id="pb-extra" type="text" placeholder="e.g. don't just give me answers, ask me questions back">
+            </label>
+          </div>
+          <div class="builder-output">
+            <div class="output-head">
+              <span>Your prompt</span>
+              <span class="score" id="pb-score">Strength: 0/4</span>
+            </div>
+            <pre id="pb-output">Start filling in the boxes…</pre>
+            <button class="btn btn-small" id="pb-copy">Copy prompt</button>
+          </div>
+        </div>
+
+        <!-- Quiz -->
+        <div class="quiz" id="quiz">
+          <h3>🧠 Quick check: AI or myth?</h3>
+          <div class="quiz-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="section">
+      <div class="container">
+        <h2 class="section-title">Upcoming meetings</h2>
+        <p class="section-sub">We meet every Thursday after school in Room 214. <em>(Club officers: edit these in <code>index.html</code>.)</em></p>
+        <div class="events">
+          <article class="event">
+            <div class="date"><span>JAN</span><strong>8</strong></div>
+            <div><h4>Kickoff: What can AI do?</h4><p>Live demos, snacks, and setting up free accounts. Perfect first meeting.</p><span class="tag">Beginner</span></div>
+          </article>
+          <article class="event">
+            <div class="date"><span>JAN</span><strong>15</strong></div>
+            <div><h4>Prompting 101 challenge</h4><p>Teams compete to get the best answer out of the same AI with the fewest tries.</p><span class="tag">Beginner</span></div>
+          </article>
+          <article class="event">
+            <div class="date"><span>JAN</span><strong>22</strong></div>
+            <div><h4>Study smarter with AI</h4><p>Flashcards, practice tests, and feedback on essays, without crossing academic honesty lines.</p><span class="tag">All levels</span></div>
+          </article>
+          <article class="event">
+            <div class="date"><span>JAN</span><strong>29</strong></div>
+            <div><h4>Debate: Should AI make art?</h4><p>Pick a side, bring evidence, and change someone's mind.</p><span class="tag">Discussion</span></div>
+          </article>
+          <article class="event">
+            <div class="date"><span>FEB</span><strong>5</strong></div>
+            <div><h4>Build night: your first AI app</h4><p>Code a simple chatbot with starter templates. Mentors on hand.</p><span class="tag">Intermediate</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDELINES -->
+    <section class="section alt">
+      <div class="container">
+        <h2 class="section-title">Our AI code of conduct</h2>
+        <p class="section-sub">Five rules we follow, and teach.</p>
+        <div class="rules">
+          <div class="rule"><span>1</span><p><strong>Be honest.</strong> Say when you used AI, and follow your teachers' rules for each class.</p></div>
+          <div class="rule"><span>2</span><p><strong>Verify.</strong> Treat AI answers like a classmate's notes: useful, but double-check.</p></div>
+          <div class="rule"><span>3</span><p><strong>Protect privacy.</strong> Never paste passwords, personal info, or other people's private data.</p></div>
+          <div class="rule"><span>4</span><p><strong>Keep thinking.</strong> Use AI to sharpen your ideas, not replace them.</p></div>
+          <div class="rule"><span>5</span><p><strong>Be kind.</strong> No deepfakes, impersonation, or content that targets real people.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="section">
+      <div class="container">
+        <h2 class="section-title">Resources</h2>
+        <p class="section-sub">Free, beginner-friendly places to keep learning.</p>
+        <div class="grid-3">
+          <a class="card link-card" href="https://www.elementsofai.com/" target="_blank" rel="noopener">
+            <h3>Elements of AI ↗</h3><p>A free online course on what AI is and how it works. No math or coding needed.</p>
+          </a>
+          <a class="card link-card" href="https://www.khanacademy.org/college-careers-more/ai-for-education" target="_blank" rel="noopener">
+            <h3>Khan Academy: AI ↗</h3><p>Short lessons on using AI tools responsibly as a student.</p>
+          </a>
+          <a class="card link-card" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">
+            <h3>Teachable Machine ↗</h3><p>Train your own image or sound model in the browser in about five minutes.</p>
+          </a>
+          <a class="card link-card" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">
+            <h3>Prompt engineering guide ↗</h3><p>Anthropic's official tips for writing clear, effective prompts.</p>
+          </a>
+          <a class="card link-card" href="https://www.kaggle.com/learn" target="_blank" rel="noopener">
+            <h3>Kaggle Learn ↗</h3><p>Hands-on micro-courses in Python and machine learning for when you're ready to code.</p>
+          </a>
+          <a class="card link-card" href="https://www.youtube.com/@3blue1brown" target="_blank" rel="noopener">
+            <h3>3Blue1Brown ↗</h3><p>Beautiful visual explanations of how neural networks actually work.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section alt">
+      <div class="container narrow">
+        <h2 class="section-title">FAQ</h2>
+        <details><summary>Do I need to know how to code?</summary><p>Nope. Most of our meetings use regular chat tools. If you want to learn coding, we'll help you start.</p></details>
+        <details><summary>Do I need to pay for AI tools?</summary><p>No. We only use free tools and free tiers, and we'll show you how to sign up safely.</p></details>
+        <details><summary>Isn't using AI cheating?</summary><p>It depends on how you use it and on your teacher's rules. We teach ways to use AI that help you learn, and we always encourage being open about when you used it.</p></details>
+        <details><summary>Can I come to just one meeting?</summary><p>Absolutely. Drop in anytime. No commitment needed.</p></details>
+        <details><summary>How can I help lead?</summary><p>Run a workshop on something you're into, mentor beginners, or join the officer team. Tell us on the join form.</p></details>
+      </div>
+    </section>
+
+    <!-- JOIN -->
+    <section id="join" class="section">
+      <div class="container join">
+        <div>
+          <h2 class="section-title">Join the club</h2>
+          <p class="section-sub">Sign up to get meeting reminders and the weekly "AI tip of the week."</p>
+          <ul class="checks">
+            <li>Weekly hands-on meetings</li>
+            <li>Mentors for beginners</li>
+            <li>Demo day at the end of each semester</li>
+          </ul>
+        </div>
+        <form class="join-form" id="join-form" novalidate>
+          <label>Name<input name="name" type="text" required autocomplete="name"></label>
+          <label>School email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Grade / Year
+            <select name="grade" required>
+              <option value="">Select…</option>
+              <option>9th / Freshman</option><option>10th / Sophomore</option>
+              <option>11th / Junior</option><option>12th / Senior</option><option>Other</option>
+            </select>
+          </label>
+          <label>What do you want to learn?<textarea name="interest" rows="3" placeholder="e.g. using AI to study, making art, coding a chatbot…"></textarea></label>
+          <label class="inline"><input type="checkbox" name="lead"> I'd like to help lead a workshop</label>
+          <button class="btn" type="submit">Sign me up</button>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>AI Learners Club</strong> · Thursdays after school · Room 214</p>
+      <p class="muted">Made by students, for students. <a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
